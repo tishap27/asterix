@@ -39,9 +39,10 @@ Tests also run on every push through GitHub Actions.
 - The sample data is hand-made, not from a real radar
 
 ## Roadmap
-- I048/090 flight level
-- More I048 fields (track number, velocity)
+- I048/170 track status
+- I048/250 Mode S MB data decoding
 - Reading raw binary captures
+- Testing with real radar captures
 
 ## Supported fields
 | Item | Description |
@@ -55,6 +56,10 @@ Tests also run on every push through GitHub Actions.
 | I048/130 | Plot characteristics (skipped, not decoded) |
 | I048/220 | Aircraft address |
 | I048/240 | Aircraft identification (callsign) |
+| I048/250 | Mode S MB data (skipped, not decoded) |
+| I048/161 | Track number |
+| I048/042 | Calculated position (Cartesian x/y in NM) |
+| I048/200 | Calculated track velocity (ground speed in kt, heading in deg) |
 
 ## Documentation
 - [Design and diagrams](docs/architecture.md)
