@@ -1,6 +1,20 @@
 #include "asterix.hpp"
 #include <cassert>
 #include <cstdio>
+#include "cat048_extra.hpp"
+#include <cmath>
+
+void test_i200() {
+    const uint8_t b[] = {0x08, 0x00, 0x40, 0x00};
+    Velocity v = decodeI200(b);
+    assert(std::fabs(v.speed_kt - 450.0) < 0.01);
+    assert(std::fabs(v.heading_deg - 90.0) < 0.001);
+
+    const uint8_t z[] = {0x00, 0x00, 0x00, 0x00};
+    Velocity v0 = decodeI200(z);
+    assert(v0.speed_kt == 0.0 && v0.heading_deg == 0.0);
+}
+
 int main() {
     Block b;
     assert(decode_block(parse_hex("30 00 06 80 01 02"), b));
@@ -62,6 +76,8 @@ int main() {
     assert(decode_block(parse_hex("30 00 1E FF C0 01 02 00 40 00 40 01 00 40 00 02 80 05 78 80 10 C0 FF EE 04 30 71 CB 38 20"), b));
     assert(b.has220 && b.icao == 0xC0FFEE);
     assert(b.has240 && b.callsign == "ACA123" && b.complete);
+
+    test_i200();
 
     std::puts("all tests passed");
 }
