@@ -21,6 +21,9 @@ static void print_block(const Block& b) {
     if (b.has220) std::printf("I220: address=%06X\n", b.icao);
     if (b.has240) std::printf("I240: callsign=%s\n", b.callsign.c_str());
     if (!b.complete) std::puts("(stopped at a field not implemented yet)");
+    if (b.has161) std::printf("I161: track=%u\n", b.trk);
+    if (b.has042) std::printf("I042: x=%.2f NM y=%.2f NM\n", b.x_nm, b.y_nm);
+    if (b.has200) std::printf("I200: speed=%.1f kt heading=%.1f deg\n", b.gs_kt, b.hdg_deg);
 }
 
 int main(int argc, char** argv) {
