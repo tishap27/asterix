@@ -29,7 +29,7 @@ int main() {
     // FRN 10 (one repetition, 8 bytes skipped) then FRN 11
     assert(decode_block(parse_hex("30 00 12 81 30 01 02 01 11 22 33 44 55 66 77 88 0A BC"), b));
     assert(b.trk == 2748 && b.complete);
-    
+
     assert(decode_block(parse_hex("30 00 08 81 20 01 02 AA"), b));
     assert(b.frns.size() == 2 && b.frns[1] == 10);
     assert(b.sac == 1 && b.sic == 2 && !b.complete);
@@ -85,6 +85,10 @@ int main() {
     assert(decode_block(parse_hex("30 00 1E FF C0 01 02 00 40 00 40 01 00 40 00 02 80 05 78 80 10 C0 FF EE 04 30 71 CB 38 20"), b));
     assert(b.has220 && b.icao == 0xC0FFEE);
     assert(b.has240 && b.callsign == "ACA123" && b.complete);
+
+    // FRN 13: 450 kt, heading 90 deg
+    assert(decode_block(parse_hex("30 00 0B 81 04 01 02 08 00 40 00"), b));
+    assert(b.has200 && b.gs_kt == 450.0 && b.hdg_deg == 90.0 && b.complete);
 
     test_i200();
 

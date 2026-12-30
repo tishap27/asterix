@@ -142,6 +142,15 @@ bool decode_block(const std::vector<uint8_t>& b, Block& out) {
             i += 4;
             break;
         }
+                case 13: {  // I048/200 Calculated Track Velocity, polar
+            if (i + 4 > b.size()) return false;
+            Velocity v = decodeI200(&b[i]);
+            out.has200 = true;
+            out.gs_kt = v.speed_kt;
+            out.hdg_deg = v.heading_deg;
+            i += 4;
+            break;
+        }
         default:  //can't know its length stops here
             out.complete = false;
             return true;
