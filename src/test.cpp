@@ -21,6 +21,15 @@ int main() {
     assert(b.cat == 48 && b.frns.size() == 1 && b.frns[0] == 1);
     assert(b.has010 && b.sac == 1 && b.sic == 2 && b.complete);
 
+        // FRN 11 + 12: track 0xABC = 2748, x = +2.0 NM, y = -2.0 NM
+    assert(decode_block(parse_hex("30 00 0D 81 18 01 02 0A BC 01 00 FF 00"), b));
+    assert(b.has161 && b.trk == 2748);
+    assert(b.has042 && b.x_nm == 2.0 && b.y_nm == -2.0 && b.complete);
+
+    // FRN 10 (one repetition, 8 bytes skipped) then FRN 11
+    assert(decode_block(parse_hex("30 00 12 81 30 01 02 01 11 22 33 44 55 66 77 88 0A BC"), b));
+    assert(b.trk == 2748 && b.complete);
+    
     assert(decode_block(parse_hex("30 00 08 81 20 01 02 AA"), b));
     assert(b.frns.size() == 2 && b.frns[1] == 10);
     assert(b.sac == 1 && b.sic == 2 && !b.complete);

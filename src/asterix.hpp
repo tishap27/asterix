@@ -26,6 +26,10 @@ struct Block {
     uint32_t icao = 0;       // 24 bit aircraft address
     bool has240 = false;
     std::string callsign;
+
+    bool has161 = false;  uint16_t trk = 0;
+    bool has042 = false;  double x_nm = 0, y_nm = 0;
+    bool has200 = false;  double gs_kt = 0, hdg_deg = 0;
 };
 
 std::vector<uint8_t> parse_hex(const std::string& s);

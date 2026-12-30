@@ -1,6 +1,6 @@
 #include "asterix.hpp"
 #include <sstream>
-
+#include "cat048_extra.hpp"
 std::vector<uint8_t> parse_hex(const std::string& s) {
     std::vector<uint8_t> out; std::istringstream in(s); std::string t;
     while (in >> t) out.push_back(static_cast<uint8_t>(std::stoul(t, nullptr, 16)));
@@ -117,6 +117,29 @@ bool decode_block(const std::vector<uint8_t>& b, Block& out) {
             out.has240 = true;
             out.callsign = id;
             i += 6;
+            break;
+        }
+
+                case 10: {  // I048/250 Mode S MB data: skipped
+            if (i >= b.size()) return false;
+            size_t n = lenI250(&b[i]);
+            if (i + n > b.size()) return false;
+            i += n;
+            break;
+        }
+        case 11:  // I048/161 Track Number
+            if (i + 2 > b.size()) return false;
+            out.has161 = true;
+            out.trk = decodeI161(&b[i]);
+            i += 2;
+            break;
+        case 12: {  // I048/042 Calculated Position, Cartesian
+            if (i + 4 > b.size()) return false;
+            CartPos c = decodeI042(&b[i]);
+            out.has042 = true;
+            out.x_nm = c.x_nm;
+            out.y_nm = c.y_nm;
+            i += 4;
             break;
         }
         default:  //can't know its length stops here
