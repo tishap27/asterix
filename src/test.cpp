@@ -30,8 +30,8 @@ int main() {
     assert(decode_block(parse_hex("30 00 12 81 30 01 02 01 11 22 33 44 55 66 77 88 0A BC"), b));
     assert(b.trk == 2748 && b.complete);
 
-    assert(decode_block(parse_hex("30 00 08 81 20 01 02 AA"), b));
-    assert(b.frns.size() == 2 && b.frns[1] == 10);
+    assert(decode_block(parse_hex("30 00 08 81 02 01 02 AA"), b));
+    assert(b.frns.size() == 2 && b.frns[1] == 14);
     assert(b.sac == 1 && b.sic == 2 && !b.complete);
 
     assert(!decode_block(parse_hex("30 00 09 80"), b));
